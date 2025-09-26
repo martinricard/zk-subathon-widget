@@ -1,0 +1,23 @@
+/* ZK Subathon Timer Control Panel CSS - martinricard Edition */
+/* Repository: https://github.com/martinricard/zk-subathon-widget */
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background: #007acc;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005a99;
+}

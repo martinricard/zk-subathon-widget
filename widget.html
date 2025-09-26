@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZK Subathon Timer - martinricard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .timer-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .timer-box {
+      background: var(--bg-color, #1e3a52);
+      border-radius: 32px;
+      padding: 60px 60px;
+      box-shadow: 0 4px 32px rgba(0, 0, 0, 0.3);
+      display: inline-block;
+      position: relative;
+      min-width: 350px;
+    }
+
+    .timer-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      color: var(--timer-color, #ffffff);
+      font-weight: 700;
+      position: relative;
+    }
+
+    .time-segment {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .time-segment:nth-child(1) { gap: var(--hrs-gap, 3px); }
+    .time-segment:nth-child(3) { gap: var(--mins-gap, 3px); }
+    .time-segment:nth-child(5) { gap: var(--s-gap, 3px); }
+
+    .time-value {
+      font-size: var(--time-font-size, 8em);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    .time-label {
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 1;
+      white-space: nowrap;
+      align-self: flex-start;
+      margin-top: 0.15em;
+    }
+
+    .time-label.hrs {
+      font-size: var(--hrs-font-size, 1.1em);
+    }
+
+    .time-segment:nth-child(3) .time-label {
+      font-size: var(--mins-font-size, 1.1em);
+    }
+
+    .time-label-small {
+      font-size: var(--s-font-size, 1.2em);
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 1;
+      align-self: flex-end;
+      margin-bottom: 0.12em;
+    }
+
+    .separator {
+      font-size: var(--time-font-size, 8em);
+      line-height: 0.9;
+      margin: 0 8px;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    .status-message {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.2em;
+      font-weight: 700;
+      color: var(--timer-color, #ffffff);
+      opacity: 0.8;
+    }
+
+    .version-info {
+      position: absolute;
+      bottom: 5px;
+      right: 10px;
+      font-size: 0.7em;
+      opacity: 0.6;
+      color: var(--timer-color, #ffffff);
+    }
+  </style>
+</head>
+<body>
+  <div class="timer-container">
+    <div class="timer-box">
+      <div class="timer-display">
+        <span class="time-segment">
+          <span class="time-value" id="hours">00</span>
+          <span class="time-label hrs">HRS</span>
+        </span>
+        <span class="separator">:</span>
+        <span class="time-segment">
+          <span class="time-value" id="minutes">00</span>
+          <span class="time-label">MINS</span>
+        </span>
+        <span class="separator">:</span>
+        <span class="time-segment">
+          <span class="time-value" id="seconds">00</span>
+          <span class="time-label-small">S</span>
+        </span>
+      </div>
+      <div class="status-message" id="status-message"></div>
+      <div class="version-info">ZK Subathon Timer v1.0 - martinricard</div>
+    </div>
+  </div>
+</body>
+</html>
